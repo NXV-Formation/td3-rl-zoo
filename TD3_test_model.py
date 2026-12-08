@@ -33,6 +33,7 @@ np.bool8 = np.bool # For numpy compatibility
 from matplotlib import animation
 import matplotlib.pyplot as plt
 
+# Export as GIF
 def save_frames_as_gif(frames, path='./', filename='animation.gif'):
     patch = plt.imshow(frames[0])
     plt.axis('off')
@@ -41,25 +42,27 @@ def save_frames_as_gif(frames, path='./', filename='animation.gif'):
     anim = animation.FuncAnimation(plt.gcf(), animate, frames = len(frames), interval=50)
     anim.save(path + filename, writer='pillow', fps=60)
 
+# Change the gym env 
 ENV = "HalfCheetahBulletEnv-v0"
 
 print("Start simulation!")
 frames = []
 env = gym.make(ENV, render="rgb_array")
 
-model = TD3.load("best_model.zip", print_system_info=True)
-# policy = torch.load("policy.pth")
+# Load the model from ZIP file
+model = TD3.load("best_model.zip")
 
-
+# Run the test!
 obs = env.reset()
 for i in range(1000):
     action, _ = model.predict(obs)
-    obs, _, _ ,_ = env.step(action)
+    obs, _, _, _ = env.step(action)
     img = env.render(mode='rgb_array')
     frames.append(img)
     print("\rStep: " + str(i+1) + "/1000 done", end="")
 env.close()
 
+# Export as GIF
 save_frames_as_gif(frames, filename='animation.gif')
 
 
