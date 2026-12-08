@@ -1,6 +1,6 @@
 # Train and test a TD3 Deep Model with Stable Baselines 3
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NXV-Formation/td3_rl_zoo/blob/main/TD3_Training_with_RL_Baselines3_Zoo.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NXV-Formation/td3-rl-zoo/blob/main/TD3_Training_with_RL_Baselines3_Zoo.ipynb)
 
 
 In this repo, you will discover the Stable Baselines 3 framework with 2 codes:
